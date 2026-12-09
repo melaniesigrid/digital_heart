@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melanie · Portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio designed like a red ECG heart monitor breakout board and a white microcontroller dev board, with silkscreen lettering, solder pads, header pins as navigation, colourful jumper wires and a live simulated heartbeat trace. Visitors browse projects shown as small circuit modules, a copper trace work history and contact links. It resembles an electronics module spec sheet in a biomedical and robotics theme.">
+<meta name="description" content="Melanie, full-stack developer in Toronto building medtech, clinical interfaces and AI tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, precise, a little playful; a builder of medical software who also loves hardware.
+   IDEA: the page is a bench: an AD8232 heart monitor breakout wired by jumper cables to a white dev board.
+   PICTURE: the hero board with a live ECG scope, SMD parts, a QFN chip, heart LED, robot and the lead cable.
+   COLOUR and TYPE: soldermask red, white silkscreen, tin pads, black headers, blue silkscreen; Chakra Petch + Figtree.
+   LAYOUT: pin header nav, one-screen hero board, harness, dev board spec, module rack, harness, copper bus, wires. */
+:root{color-scheme:light dark;--bg:light-dark(#e9ebe8,#0d0d0f);--ink:light-dark(#15161a,#ecebe8);--mute:light-dark(#585c63,#a3a3aa);--pcb:light-dark(#c8231b,#ad1e17);--pcb2:light-dark(#9f1913,#7d140f);--silk:#fffaf6;--st:#1f4ea6;--white:light-dark(#f7f8f5,#e4e6e2);--lcd:#0a0c0b;--ecg:#ff6a5c;--line:light-dark(#d2d5d1,#26262b);--hh:56px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hh) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cp{font-family:"Chakra Petch",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);position:relative}.wrap{max-width:1240px;margin:0 auto;position:relative}
+.lede{color:var(--mute);max-width:62ch;margin:.6em 0 0;font-size:17px}
+.hole{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid #f1cfc6;box-shadow:0 0 0 2px var(--pcb2) inset}
+.pad{display:inline-block;width:18px;height:18px;border-radius:50%;flex:none;background:radial-gradient(circle,#3a3a3a 0 3px,#b9bdc3 4px,#f1f2f4 6px,#9a9ea5 9px)}
+.smd{display:inline-block;width:28px;height:13px;border-radius:2px;background:linear-gradient(90deg,#d5d8dc 0 7px,#2b2523 7px 21px,#d5d8dc 21px);position:relative}
+.smd.c{background:linear-gradient(90deg,#d5d8dc 0 7px,#a8794a 7px 21px,#d5d8dc 21px)}
+.smd b{position:absolute;top:15px;left:50%;translate:-50%;font:600 12px "Chakra Petch";color:currentColor;white-space:nowrap}
+:focus-visible{outline:3px solid #2a6bff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;height:var(--hh);background:var(--pcb);color:var(--silk);box-shadow:0 2px 0 var(--pcb2),0 10px 24px -14px rgba(60,0,0,.6)}
+.top .wrap{height:100%;display:flex;align-items:center;gap:14px;padding:0 max(5vw,14px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;font:700 16px "Chakra Petch"}
+.brand svg{width:46px;height:24px}
+.brand small{display:block;font:500 12px "Chakra Petch";opacity:.85}
+.pins{display:flex;margin-left:auto;gap:2px;border:2px solid rgba(255,255,255,.55);border-radius:6px;padding:0 4px}
+.pins a{display:flex;align-items:center;gap:7px;padding:0 10px;min-height:44px;text-decoration:none;font:600 14px "Chakra Petch";border-radius:4px;white-space:nowrap}
+.pins a:hover,.pins a.on{background:rgba(0,0,0,.18)}
+.pins .pad{width:13px;height:13px}
+.pins small{font:500 12px Figtree;opacity:.8}
+@media(max-width:860px){.pins small{display:none}.brand span{display:none}}
+@media(max-width:480px){.top .wrap{gap:6px;padding:0 8px}.brand svg{width:34px}.pins{border:0;padding:0;gap:0;flex:1;justify-content:space-between}.pins a{padding:0 6px;gap:5px;font-size:13px}.pins .pad{width:11px;height:11px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#gnd" aria-label="Home"><svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M1 14h10l3-6 4 14 4-20 3 12h20"/></svg><span>MAB-8232<small>Heart Monitor</small></span></a>
+  <nav class="pins" aria-label="Sections">
+    <a href="#gnd"><i class="pad"></i>GND <small>Home</small></a>
+    <a href="#v33"><i class="pad"></i>3.3V <small>About</small></a>
+    <a href="#output"><i class="pad"></i>OUTPUT <small>Work</small></a>
+    <a href="#lo"><i class="pad"></i>LO± <small>Experience</small></a>
+    <a href="#sdn"><i class="pad"></i>SDN <small>Contact</small></a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-top:14px;padding-bottom:14px;z-index:2;overflow-x:clip}
+.board{position:relative;background:var(--pcb);color:var(--silk);border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 0 0 1px var(--pcb2) inset,0 5px 0 var(--pcb2),0 34px 60px -30px rgba(60,0,0,.6);
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23000' stroke-opacity='.12' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 40h80l30 30h150M0 128h50l40-40h60l30 30h80M60 260v-60l30-30h70l40 40v50M260 178h-40l-20-20M130 0v20l20 20'/%3E%3Ccircle cx='110' cy='70' r='5'/%3E%3Ccircle cx='150' cy='88' r='5'/%3E%3Ccircle cx='200' cy='158' r='5'/%3E%3Ccircle cx='150' cy='40' r='5'/%3E%3C/svg%3E")}
+.hb{display:flex;flex-direction:column;min-height:min(calc(100svh - var(--hh) - 28px),820px);padding:clamp(22px,3.2vw,44px) clamp(20px,3.4vw,48px)}
+.hb>.hole:nth-of-type(1){top:14px;left:14px}.hb>.hole:nth-of-type(2){top:14px;right:14px}.hb>.hole:nth-of-type(3){bottom:14px;left:14px}.hb>.hole:nth-of-type(4){bottom:14px;right:14px}
+.silk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 18px}
+.ttl{font:700 15px "Chakra Petch";line-height:1.1}.ttl span{display:block;font-weight:500;font-size:13px;opacity:.85}
+.leads{display:flex;gap:12px;font:600 13px "Chakra Petch";padding:6px 10px;border:1.5px solid rgba(255,255,255,.7);border-radius:4px}
+.leads span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hg{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:clamp(18px,3vw,44px);margin-top:clamp(14px,2.4vw,28px)}
+.main{display:flex;flex-direction:column}
+.hero h1{font-size:clamp(42px,6.6vw,88px);font-weight:700;letter-spacing:-.01em}
+.hero p.sub{font-size:clamp(16px,1.6vw,20px);max-width:44ch;margin:.5em 0 0;line-height:1.45}
+.scope{position:relative;flex:1;min-height:120px;margin-top:clamp(14px,2.4vw,28px);background:var(--lcd);border-radius:10px;border:6px solid #1a1c1e;box-shadow:inset 0 0 40px rgba(0,0,0,.85),0 2px 0 rgba(255,255,255,.15);overflow:hidden;
+ background-image:linear-gradient(rgba(255,106,92,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,106,92,.08) 1px,transparent 1px);background-size:24px 24px}
+.scope canvas{position:absolute;inset:0;width:100%;height:100%}
+.readout{position:absolute;top:8px;left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;font:600 13px "Chakra Petch";color:#ffb3aa;pointer-events:none}
+.readout b{font-size:26px;color:var(--ecg);font-weight:700;margin-right:4px}
+.side{display:grid;grid-template-columns:1fr 1fr;align-content:space-between;justify-items:center;gap:18px 12px}
+.heart{width:112px;position:relative;grid-column:1/-1}
+.heart svg{width:100%;display:block}
+.heart em{position:absolute;left:-30px;top:4px;font:600 13px "Chakra Petch";font-style:normal}
+.led{position:absolute;left:50%;top:44%;width:14px;height:24px;translate:-50% -50%;border-radius:2px;background:#5d1410;border:2px solid #f2f2f2;transition:background .08s,box-shadow .08s}
+.led.on{background:#ff2a1a;box-shadow:0 0 22px 8px rgba(255,60,40,.85)}
+.qfn{width:74px;height:74px;background:#1b1b1d;border-radius:4px;position:relative;display:grid;place-items:center;font:600 12px "Chakra Petch";color:#8d9096;box-shadow:0 0 0 5px var(--pcb),0 0 0 7px rgba(213,216,220,.9)}
+.qfn::before{content:"";position:absolute;left:8px;top:8px;width:6px;height:6px;border-radius:50%;background:#555}
+.parts{display:flex;flex-direction:column;gap:22px;padding-bottom:10px}
+.robot{width:84px;color:var(--silk)}
+.robot .eye{transition:fill .1s}.robot.blink .eye{fill:currentColor}
+.jack{appearance:none;cursor:pointer;position:relative;width:76px;height:40px;border:0;border-radius:4px;background:#141414;color:#d9dce0;font:600 12px "Chakra Petch";line-height:1.1;box-shadow:0 0 0 2px #2b2b2b}
+.jack::before{content:"";position:absolute;left:-7px;top:6px;width:7px;height:28px;background:#c9ccd1;border-radius:2px 0 0 2px}
+.jack::after{content:"";position:absolute;left:100%;top:50%;width:70vw;height:16px;translate:0 -50%;background:#cfd2d6;border-top:2px solid #e9ebee;border-bottom:2px solid #a9adb2;border-radius:0 8px 8px 0;transition:translate .3s}
+.jack[aria-pressed=true]::after{translate:44px -50%}
+@media(max-width:820px){
+ .hg{grid-template-columns:minmax(0,1fr);gap:14px}
+ .side{grid-template-columns:auto auto auto 1fr;align-items:end;justify-items:start;gap:16px}
+ .heart{width:64px;grid-column:auto}.heart em{display:none}.qfn{width:46px;height:46px;font-size:0}.parts{display:none}.robot{width:52px}
+ .jack{justify-self:end;width:64px;height:34px;font-size:11px}
+ .leads{gap:8px;padding:4px 8px}.leads .pad{width:14px;height:14px}
+}
+</style>
+<section class="band hero" id="gnd"><div class="wrap">
+ <div class="board">
+  <div class="hb">
+   <i class="hole"></i><i class="hole"></i><i class="hole"></i><i class="hole"></i>
+   <div class="silk">
+    <div class="ttl">MAB-8232<span>Full-stack developer · Toronto</span></div>
+    <div class="leads" aria-hidden="true"><span><i class="pad"></i>RL</span><span><i class="pad"></i>LA</span><span><i class="pad"></i>RA</span></div>
+   </div>
+   <div class="hg">
+    <div class="main">
+     <h1>Hi, I’m Melanie</h1>
+     <p class="sub">I build software where the stakes are a heartbeat: neonatal medical tech, accessible clinical interfaces, and AI tools that make engineers better.</p>
+     <div class="scope"><canvas id="ecg" aria-label="Animated heartbeat trace"></canvas>
+      <div class="readout"><span><b id="bpm">72</b>BPM</span><span id="status">Lead II · simulated</span></div></div>
+    </div>
+    <div class="side">
+     <div class="heart"><em>LED</em><svg viewBox="0 0 120 110" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><path d="M60 100S8 68 8 34A24 24 0 0 1 60 22a24 24 0 0 1 52 12c0 34-52 66-52 66z"/></svg><i class="led" id="led"></i></div>
+     <div class="qfn" aria-hidden="true">8232</div>
+     <div class="parts" aria-hidden="true"><i class="smd"><b>R4</b></i><i class="smd c"><b>C7</b></i><i class="smd"><b>R9</b></i></div>
+     <svg class="robot" id="robot" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M50 8v12"/><circle cx="50" cy="7" r="4"/><rect x="18" y="20" width="64" height="46" rx="12"/><circle class="eye" cx="37" cy="42" r="7"/><circle class="eye" cx="63" cy="42" r="7"/><path d="M38 56h24M10 38v12M90 38v12M30 66v10h40V66M36 76l-6 16M64 76l6 16"/><path d="M44 86l3-5 3 7 3-4" stroke-width="2.5"/></svg>
+     <button class="jack" id="jack" aria-pressed="false">LEADS<br>ON</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.harness{position:relative;height:clamp(130px,16vw,210px);margin:-34px 0 -30px;z-index:1;pointer-events:none}
+.harness svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+</style>
+<div class="harness" aria-hidden="true"><svg data-from=".16" data-to=".66"></svg></div>
+
+<style>
+.nucleo{position:relative;z-index:2;background:var(--white);color:#16244a;border-radius:14px;box-shadow:0 2px 0 #c9ccc8,0 24px 50px -30px rgba(0,0,0,.55);border:1px solid rgba(0,0,0,.06);
+ display:grid;grid-template-columns:34px minmax(0,1fr) 34px;gap:clamp(16px,2.6vw,32px);padding:clamp(22px,3vw,40px) clamp(14px,2vw,24px)}
+.hdr{background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='17'%3E%3Crect x='6' y='4' width='8' height='8' fill='%23363636'/%3E%3Crect x='20' y='4' width='8' height='8' fill='%23363636'/%3E%3C/svg%3E");border-radius:3px;box-shadow:0 3px 0 #000}
+.nb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px)}
+.bench{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-bottom:18px;border-bottom:1.5px solid #c9d3ea}
+.sticker{background:#fff;color:#111;border:1px solid #ccc;padding:6px 12px;font:700 15px "Chakra Petch";line-height:1.15;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sticker span{display:block;font-weight:600;font-size:13px}
+.btn-b{width:30px;height:30px;border-radius:50%;background:#2563c9;box-shadow:0 0 0 6px #1d1d1f,0 3px 0 6px #000}
+.btn-k{width:26px;height:26px;border-radius:50%;background:#2a2a2c;box-shadow:0 0 0 6px #1d1d1f,0 3px 0 6px #000}
+.usb{width:46px;height:20px;background:#b9bdc3;border-radius:3px;box-shadow:inset 0 0 0 4px #d8dbdf,inset 0 0 0 7px #555}
+.leds{display:flex;gap:14px;font:600 12px "Chakra Petch";color:var(--st);border:1.5px solid var(--st);padding:6px 10px;border-radius:3px}
+.leds span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.leds i{width:12px;height:8px;border-radius:1px;background:var(--c);box-shadow:0 0 10px 3px var(--c);animation:blink 2.4s infinite var(--d)}
+@keyframes blink{50%{opacity:.35;box-shadow:none}}
+.silkb{font:600 13px "Chakra Petch";color:var(--st)}
+.nucleo h2{color:#16244a;margin-top:6px}
+.nucleo p{margin:.8em 0 0;max-width:60ch;color:#2f3a55}
+.spec{border-top:2px solid var(--st);margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);align-self:start}
+.spec dt,.spec dd{padding:11px 0;border-bottom:1px dashed #9db0d8;margin:0}
+.spec dt{font:600 14px "Chakra Petch";color:var(--st);padding-right:18px;white-space:nowrap}
+.spec dd{color:#1e2740}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:3px;background:#17181b;color:#e7e9ec;font:500 13px "Chakra Petch";box-shadow:0 2px 0 #000}
+@media(max-width:820px){.nb{grid-template-columns:minmax(0,1fr)}.nucleo{grid-template-columns:22px minmax(0,1fr)}.nucleo .hdr:last-child{display:none}.hdr{background-size:22px 11px}}
+</style>
+<section class="band" id="v33" style="padding-top:0"><div class="wrap">
+ <div class="nucleo">
+  <div class="hdr" aria-hidden="true"></div>
+  <div class="nb">
+   <div class="bench" aria-hidden="true">
+    <div class="sticker">NUCLEO-MAB<span>MAB8232ZG$AT2</span></div>
+    <i class="btn-b"></i><i class="btn-k"></i><i class="usb"></i>
+    <div class="leds"><span><i style="--c:#2bd46a;--d:0s"></i>LD1</span><span><i style="--c:#3a7bff;--d:-.8s"></i>LD2</span><span><i style="--c:#ff3b2a;--d:-1.6s"></i>LD3</span></div>
+    <span class="silkb">CN7 · USART · SDMMC</span>
+   </div>
+   <div>
+    <div class="silkb">3.3V · Power and identity</div>
+    <h2>Front-end at heart, full-stack by necessity, medtech by choice.</h2>
+    <p>I have spent five years building user-centered web and mobile apps in React, TypeScript and React Native. Today I am the full-stack developer at Corvita Biomedical, designing software architecture and clinical interfaces for neonatal care.</p>
+    <p>Before code I worked as an English and Spanish medical interpreter for US hospitals. That is where I learned that clear communication is a safety feature, and it still shapes every screen I design.</p>
+   </div>
+   <dl class="spec">
+    <dt>Core</dt><dd><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">React Native</span><span class="chip">Next.js</span><span class="chip">Tailwind</span></dd>
+    <dt>State</dt><dd><span class="chip">Redux</span><span class="chip">TanStack Query</span><span class="chip">Table</span><span class="chip">Form</span><span class="chip">Store</span></dd>
+    <dt>Back end</dt><dd><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">Django</span><span class="chip">Ruby on Rails</span></dd>
+    <dt>Platform</dt><dd><span class="chip">Tauri</span><span class="chip">gRPC</span><span class="chip">Micro frontends</span><span class="chip">Three.js</span><span class="chip">ESP32</span></dd>
+    <dt>Testing</dt><dd><span class="chip">Jest</span><span class="chip">React Testing Library</span></dd>
+    <dt>Languages</dt><dd>English, Spanish, German, French, Russian</dd>
+    <dt>Location</dt><dd>Toronto, Canada</dd>
+   </dl>
+  </div>
+  <div class="hdr" aria-hidden="true"></div>
+ </div>
+</div></section>
+
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{appearance:none;min-height:44px;padding:0 16px;border-radius:4px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px "Chakra Petch";cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}
+.filters button[aria-pressed=true]{background:#141414;border-color:#141414;color:#fff}
+.filters button[aria-pressed=true]::before{background:#ff3b2a;box-shadow:0 0 8px 2px rgba(255,60,40,.8)}
+.rack{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.mod{position:relative;border-radius:12px;padding:40px 24px 22px;background:var(--pcb);color:var(--silk);display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px var(--pcb2) inset,0 4px 0 var(--pcb2),0 18px 36px -24px rgba(0,0,0,.6);transition:translate .2s,box-shadow .2s;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23000' stroke-opacity='.1' stroke-width='3'%3E%3Cpath d='M0 60h60l30 30h90M120 0v40l-20 20'/%3E%3Ccircle cx='90' cy='90' r='4'/%3E%3C/svg%3E")}
+.mod:hover,.mod:focus-within{translate:0 -4px}
+.mod.w{background-color:var(--white);color:#16244a;box-shadow:0 0 0 1px #d0d3cf inset,0 4px 0 #c4c7c3,0 18px 36px -24px rgba(0,0,0,.5)}
+.mod.w .meta,.mod.w .ref{color:var(--st)}
+.mod.k{background-color:#17181b;color:#eceef0;box-shadow:0 0 0 1px #2a2b2f inset,0 4px 0 #000,0 18px 36px -24px rgba(0,0,0,.7)}
+.mod .hole{width:14px;height:14px;border-width:2px;top:12px;box-shadow:none}.mod .hole:first-child{left:12px}.mod .hole:nth-child(2){right:12px}
+.mod .pinrow{position:absolute;top:13px;left:50%;translate:-50%;width:min(50%,140px);height:12px;background:radial-gradient(circle,#3a3a3a 0 2px,#cfd3d8 2.5px 4.5px,transparent 5px) 0 0/16px 12px repeat-x}
+.mod .ref{display:flex;justify-content:space-between;align-items:center;font:600 13px "Chakra Petch";opacity:.9}
+.mod .ref i{width:12px;height:8px;border-radius:1px;background:rgba(0,0,0,.4);transition:background .1s,box-shadow .1s}
+.mod:hover .ref i,.mod:focus-within .ref i{background:#ff3b2a;box-shadow:0 0 12px 3px rgba(255,60,40,.8)}
+.mod.w:hover .ref i{background:#2a6bff;box-shadow:0 0 12px 3px rgba(42,107,255,.7)}
+.mod.k:hover .ref i{background:#2bd46a;box-shadow:0 0 12px 3px rgba(43,212,106,.7)}
+.mod h3{font-size:24px;font-weight:700}
+.mod p{margin:0;font-size:15.5px;opacity:.95}
+.mod .meta{font:500 13px "Chakra Petch";opacity:.85}
+.mod ul{list-style:none;padding:12px 0 0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:10px 16px;border-top:1.5px dashed currentColor}
+.mod li{display:flex;align-items:center;gap:6px;font:600 12.5px "Chakra Petch"}
+.mod li .pad{width:12px;height:12px}
+.mod .smds{position:absolute;right:20px;bottom:64px;display:flex;gap:6px;opacity:.9}.mod .smds .smd{width:22px;height:10px;background-size:auto}
+.mod a.go{font:600 14px "Chakra Petch";text-underline-offset:4px;align-self:start;padding:6px 0}
+.empty{color:var(--mute)}
+</style>
+<section class="band" id="output"><div class="wrap">
+ <div class="head"><div><h2>OUTPUT: selected work</h2><p class="lede">Each project is a module on the bench. Hover one and watch the heart rate up top.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter projects"></div></div>
+ <div class="rack" id="rack"></div>
+</div></section>
+
+<div class="harness" aria-hidden="true" style="margin:-24px 0 -40px"><svg data-from=".7" data-to="-.12"></svg></div>
+
+<style>
+.bus{position:relative;display:grid;gap:18px;padding-left:44px}
+.bus::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:6px;border-radius:3px;background:#c98d45;box-shadow:inset 2px 0 0 #e8b878}
+.job{position:relative;z-index:2;display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:22px 24px;border-radius:12px;background:light-dark(#fff,#17171a);border:1px solid var(--line)}
+.job::before{content:"";position:absolute;left:-39px;top:28px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 4px,#e8c08a 5px,#b98242 9px)}
+.job .when{font:600 14px "Chakra Petch";color:var(--pcb);white-space:nowrap}
+.job h3{font-size:22px;font-weight:700}
+.job .org{color:var(--mute);font-weight:500;margin:.2em 0 .4em}
+.job p{margin:0;max-width:68ch}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="lo"><div class="wrap">
+ <div class="head"><div><h2>LO± : the signal path so far</h2><p class="lede">Every role fed the next one, from bilingual support desks to clinical software.</p></div></div>
+ <div class="bus">
+  <article class="job"><div class="when">Oct 2026 · now</div><div><h3>Full-Stack Developer</h3><div class="org">Corvita Biomedical · Toronto</div><p>Built the HANNAH app end to end from a 60-page spec. Designing the ARK bedside monitor UI and writing software architecture and feasibility documents for the incubator platform. Researched the applicable standards and regulations that now guide design and regulatory work.</p></div></article>
+  <article class="job"><div class="when">Feb 2025 · Feb 2026</div><div><h3>Software Developer</h3><div class="org">Falkon Technologies · Toronto</div><p>Shipped micro frontends for insurance clients Alacrity and Team One: React apps embedded through iframes into an existing Razor application. Built the Cosee Studio interior design mobile app.</p></div></article>
+  <article class="job"><div class="when">May 2022 · Oct 2024</div><div><h3>Front-End Developer</h3><div class="org">Wealthscope · Toronto, hybrid</div><p>Built React interfaces for investment analytics and worked extensively across the Python and Django back end.</p></div></article>
+  <article class="job"><div class="when">Apr 2021 · May 2022</div><div><h3>Code Reviewer</h3><div class="org">Microverse · San Francisco, remote</div><p>Reviewed code for developers in training, much of it in Ruby and Ruby on Rails.</p></div></article>
+  <article class="job"><div class="when">2015 · 2021</div><div><h3>Before code</h3><div class="org">Medical interpreter, tech support, retail and wine</div><p>English and Spanish medical interpreter for US hospitals, insurers and utilities. Bilingual technical support and escalations in Guatemala. Freelance websites for local businesses and restaurants, plus Java in school.</p></div></article>
+ </div>
+</div></section>
+
+<style>
+.sdn{background:#141518;color:#eceef0;border-radius:20px;padding:clamp(32px,5vw,64px);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;box-shadow:0 4px 0 #000}
+.sdn h2{color:#fff}.sdn p{color:#b9bcc3;margin:.8em 0 0;max-width:48ch}
+.wires{display:grid;gap:12px}
+.wire{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 18px 0 54px;border-radius:6px;background:#1f2024;text-decoration:none;color:#fff;font:600 16px "Chakra Petch";transition:translate .15s;border:0;cursor:pointer;width:100%;text-align:left}
+.wire::before{content:"";position:absolute;left:-40px;top:50%;translate:0 -50%;width:84px;height:6px;border-radius:3px;background:var(--c)}
+.wire::after{content:"";position:absolute;left:14px;top:50%;translate:0 -50%;width:26px;height:16px;border-radius:2px;background:#101010;box-shadow:inset -6px 0 0 #2c2c2c}
+.wire:hover{translate:6px 0}
+.wire span{margin-left:auto;color:#9a9ea6;font:500 14px Figtree;overflow-wrap:anywhere;text-align:right}
+footer{padding:28px max(5vw,16px) 40px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto}
+@media(max-width:760px){.sdn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="sdn"><div class="wrap">
+ <div class="sdn">
+  <div><h2>SDN: shut down the bench, start a conversation.</h2><p>Open to medtech, clinical UI and AI tooling work, plus collaborations on hardware and research. Pick a wire.</p></div>
+  <div class="wires">
+   <button class="wire" id="mail" style="--c:#f08a24">Email<span id="mailtxt">melaniesigrid@protonmail.com</span></button>
+   <a class="wire" style="--c:#7b4fd6" href="https://github.com/melaniesigrid">GitHub<span>github.com/melaniesigrid</span></a>
+   <a class="wire" style="--c:#2f6bd8" href="https://linkedin.com/in/melaniesigrid">LinkedIn<span>linkedin.com/in/melaniesigrid</span></a>
+   <a class="wire" style="--c:#e8c21c" href="https://northboundsoftwarestudio.com">Studio<span>northboundsoftwarestudio.com</span></a>
+  </div>
+ </div>
+</div></section>
+<footer><span>© 2026 Melanie · Toronto</span><span>Designed like an AD8232 breakout on a dev board. The heartbeat is simulated.</span></footer>
+
+<script>
+{
+const P=[
+ {r:"U1",c:"med",s:"",t:"HANNAH",m:"Corvita Biomedical · 2026",d:"Handheld Annotation of Nursing and Neonatal Activity in Hospital. Voice to text with AI processing under strict security and compliance rules, architected and built end to end from a 60-page spec.",p:["React","TypeScript","Voice AI","Compliance"]},
+ {r:"U2",c:"med",s:"k",t:"ARK bedside monitor UI",m:"Corvita Biomedical · 2026",d:"An accessible, responsive iPad portrait monitor running React inside a Tauri bedside shell. Panels adapt to the patient, so ventilation only appears when the baby is ventilated.",p:["React","Tauri","gRPC","A11y"]},
+ {r:"U3",c:"ai",s:"w",t:"NorthStar",m:"Northbound · in development",d:"An agent-agnostic coding quality tool that keeps any AI coding agent on spec and away from slop, offered through my studio.",p:["TypeScript","Agents","CLI"],u:"https://github.com/melaniesigrid/northstar"},
+ {r:"U4",c:"ai",s:"",t:"Northbound Software Studio",m:"Founder",d:"My R&D studio. ZipQuarry does AI-aided local prospecting within a radius, DueBook drives repeat customers, Millwright builds custom apps, workflows and agents around a business.",p:["Next.js","AI agents","SaaS"],u:"https://northboundsoftwarestudio.com"},
+ {r:"U5",c:"res",s:"w",t:"The Statistical Unconscious",m:"Independent research paper",d:"An argument that large language models can be read as an expression of Jung's collective unconscious.",p:["AI","Psychology","Writing"]},
+ {r:"U6",c:"res",s:"k",t:"Is Anyone Home?",m:"Interactive essay",d:"A scrolling, interactive essay on machine consciousness, asking what it would take to believe someone is in there.",p:["React","Narrative","Motion"],u:"https://github.com/melaniesigrid/is-anyone-home"},
+ {r:"U7",c:"hw",s:"",t:"E-ink calendar",m:"Embedded side project",d:"An ESP32 e-ink display that grew from a weather station into a calm wall calendar.",p:["ESP32","C++","E-ink"]},
+ {r:"U8",c:"hw",s:"w",t:"Beit HaMikdash 3D",m:"Interactive 3D",d:"An explorable 3D reconstruction of the Temple built with React and Three.js.",p:["React","Three.js","WebGL"],u:"https://github.com/melaniesigrid/mikdash"},
+ {r:"U9",c:"ai",s:"k",t:"Quorum Trader",m:"Research system",d:"An ensemble trading system in TypeScript where heterogeneous agents must reach a quorum before acting.",p:["TypeScript","Ensembles","Agents"]},
+ {r:"U10",c:"med",s:"w",t:"BodySense",m:"iPhone and Apple Watch · in progress",d:"A body awareness app that turns watch signals into gentle, readable nudges.",p:["Swift","watchOS","Health"]}
+];
+const F=[["all","All"],["med","Medtech"],["ai","AI and tools"],["res","Research"],["hw","Hardware and 3D"]];
+const fil=document.getElementById('filters'),rack=document.getElementById('rack');
+let cur='all';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ fil.innerHTML=F.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===cur}">${l}</button>`).join('');
+ const list=P.filter(p=>cur==='all'||p.c===cur);
+ rack.innerHTML=list.length?list.map(p=>`<article class="mod ${p.s}"><i class="hole"></i><i class="hole"></i><i class="pinrow"></i><div class="ref"><span>${p.r} · J1</span><i></i></div><h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><p>${esc(p.d)}</p>${p.u?`<a class="go" href="${esc(p.u)}">Open ${esc(p.u.replace('https://',''))} ↗</a>`:''}<ul>${p.p.map(x=>`<li><i class="pad"></i>${esc(x)}</li>`).join('')}</ul></article>`).join(''):'<p class="empty">No modules on this rail.</p>';
+}
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;try{localStorage.setItem('mab-filter',cur)}catch(_){}render()});
+try{const s=localStorage.getItem('mab-filter');if(F.some(f=>f[0]===s))cur=s}catch(_){}
+render();
+
+/* Jumper wire harnesses */
+const COL=['#f08a24','#e0322a','#8a5a3c','#7b4fd6','#e9e9e9','#2f6bd8','#e8c21c','#2bb673'];
+function harness(svg){
+ const W=svg.clientWidth,H=svg.clientHeight,a=+svg.dataset.from,b=+svg.dataset.to,n=W<600?5:8,gap=W<600?11:14;
+ let out='';
+ COL.slice(0,n).forEach((c,i)=>{
+  const x0=W*a+i*gap,x1=W*b+i*gap,k=H*(.95+i*.04);
+  const d=`M${x0} 0 C${x0} ${k},${x1} ${H-k},${x1} ${H}`;
+  out+=`<path d="${d}" stroke="rgba(0,0,0,.25)" stroke-width="7" fill="none" transform="translate(2 4)"/><path d="${d}" stroke="${c}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${d}" stroke="rgba(255,255,255,.35)" stroke-width="1.5" fill="none" transform="translate(-1.5 0)"/>`;
+  out+=`<rect x="${x0-5}" y="18" width="10" height="26" rx="1.5" fill="#111"/><rect x="${x1-5}" y="${H-44}" width="10" height="26" rx="1.5" fill="#111"/>`;
+ });
+ svg.innerHTML=out;
+}
+const hs=[...document.querySelectorAll('.harness svg')];
+const hro=new ResizeObserver(()=>hs.forEach(harness));hs.forEach(s=>hro.observe(s));
+
+/* ECG */
+const cv=document.getElementById('ecg'),ctx=cv.getContext('2d'),led=document.getElementById('led'),bpmEl=document.getElementById('bpm'),st=document.getElementById('status'),robot=document.getElementById('robot'),jack=document.getElementById('jack');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,ys=[],x=0,phase=0,bpm=72,target=72,off=false,last=0;
+const g=(t,m,s)=>Math.exp(-((t-m)**2)/(2*s*s));
+const wave=t=>.12*g(t,.18,.025)-.12*g(t,.36,.009)+1*g(t,.39,.011)-.26*g(t,.425,.011)+.3*g(t,.62,.045);
+function size(){const dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ys=new Array(Math.ceil(W)).fill(null);x=0;
+ if(reduce){for(let i=0;i<W;i++)ys[i]=off?0:wave((i/130)%1);draw()}}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const yPix=v=>H*.66-v*H*.46;
+function draw(){
+ ctx.clearRect(0,0,W,H);ctx.lineWidth=2.4;ctx.lineJoin='round';ctx.strokeStyle='#ff6a5c';ctx.shadowColor='rgba(255,90,70,.8)';ctx.shadowBlur=8;
+ ctx.beginPath();let pen=false;
+ for(let i=0;i<ys.length;i++){const v=ys[i];if(v==null||(!reduce&&i>x&&i<x+22)){pen=false;continue}
+  const y=yPix(v);if(!pen){ctx.moveTo(i,y);pen=true}else ctx.lineTo(i,y)}
+ ctx.stroke();
+ if(!reduce){ctx.shadowBlur=14;ctx.fillStyle='#ffd2cc';ctx.beginPath();ctx.arc(x,yPix(ys[Math.floor(x)]??0),3,0,7);ctx.fill()}
+}
+function beat(){led.classList.add('on');robot.classList.add('blink');setTimeout(()=>{led.classList.remove('on');robot.classList.remove('blink')},120)}
+function tick(now){
+ const dt=Math.min(.05,(now-(last||now))/1000);last=now;
+ bpm+=(target-bpm)*Math.min(1,dt*1.5);bpmEl.textContent=off?'--':Math.round(bpm);
+ const speed=Math.max(110,W/5),steps=speed*dt;
+ for(let k=0;k<steps;k++){
+  phase+=(bpm/60)/speed;if(phase>=1){phase-=1;if(!off)beat()}
+  x=(x+1)%Math.max(1,Math.floor(W));
+  ys[x]=off?(Math.random()-.5)*.02:wave(phase)+(Math.random()-.5)*.025;
+ }
+ draw();requestAnimationFrame(tick);
+}
+if(!reduce)requestAnimationFrame(tick);else led.classList.add('on');
+jack.addEventListener('click',()=>{off=!off;jack.setAttribute('aria-pressed',off);jack.innerHTML=off?'LEADS<br>OFF':'LEADS<br>ON';st.textContent=off?'LO+ LO− · leads off':'Lead II · simulated';if(reduce){size()}});
+rack.addEventListener('pointerover',e=>{target=e.target.closest('.mod')?96:72});
+rack.addEventListener('pointerleave',()=>{target=72});
+rack.addEventListener('focusin',()=>{target=96});rack.addEventListener('focusout',()=>{target=72});
+
+/* Active pin in header */
+const links=[...document.querySelectorAll('.pins a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+
+const mail=document.getElementById('mail'),mt=document.getElementById('mailtxt');
+mail.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('melaniesigrid@protonmail.com');mt.textContent='Copied to clipboard'}catch(_){mt.textContent='melaniesigrid@protonmail.com'}setTimeout(()=>mt.textContent='melaniesigrid@protonmail.com',1800)});
+}
+</script>
+</body>
+</html>
